@@ -1,8 +1,20 @@
 import path from 'node:path';
 
+/**
+ * @typedef {{
+ *   fallback?: string;
+ *   strict?: boolean;
+ *   pages?: string;
+ *   assets?: string;
+ *   precompress?: boolean;
+ * }} StaticAdapterOptions
+ */
+
+/** @param {StaticAdapterOptions} [options] */
 export default function adapterStatic(options = {}) {
 	return {
 		name: '@sveltejs/adapter-static',
+		/** @param {import('@sveltejs/kit').Builder} builder */
 		async adapt(builder) {
 			if (!options.fallback && builder.config.router?.type !== 'hash') {
 				const dynamicRoutes = builder.routes.filter((route) => route.prerender !== true);

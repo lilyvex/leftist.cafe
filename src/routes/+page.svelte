@@ -15,10 +15,10 @@
       <Header size={3}>Hi, I'm Lily (she/her)</Header>
       I have a lot of hobbies and interests.
       This website mainly covers my software, music, and political science works.
-      The <b>Blog</b> and <b>Projects</b> sections of this site are currently under construction.
+      The <b>Projects</b> section of this site is currently under construction.
 
       <br/><br/>
-      <Header size={4}>Music</Header>
+      <Header size={5}>Music</Header>
       I've been making music since around 2016, with varying styles, genres, and artist names throughout.
       As of writing (November, 2026), my focus is on indie electronic, grunge, and experimental rock.
       Most of my music has not been posted publicly since I have a hard time considering my projects to be complete.
@@ -34,7 +34,7 @@
         </div>
       </fieldset>
 
-      <Header size={4}>Software</Header>
+      <Header size={5}>Software</Header>
       I mostly contribute to existing software instead of writing my own.
       My primary experience is in systems languages like C, C++, and Rust.
       With some experience in web technologies and higher level languages such as Go.
@@ -44,17 +44,24 @@
       <fieldset>
         <div class="inline">⤷ <a href="https://github.com/lilyvex">GitHub</a></div>
         <div class="inline">⤷ <a href="https://codeberg.org/lilyvex">Codeberg</a></div>
+        <div class="inline">⤷ <a href="https://git.gay/lilyv">Git.Gay</a></div>
       </fieldset>
 
-      <Header size={4}>Political Science</Header>
+      <Header size={5}>Political Science</Header>
       I'm sure you can already tell from the domain of this website that I have an interest in political activism.
       I primarily study Marxism and Leninism, often called Marxism-Leninism.
-      Once the Blog section of this site is complete, I will post Marxist analyses of current events, historical events, and original works.
+      I publish political articles, and other things, on the <b>Blog</b> section of this site.
       Trans rights are human rights.
-    </div>
 
-    <div class="max-w-[80%] mx-auto mt-2">
-      <div role="tooltip" class="is-top is-right">Contact Webmaster: <a href="mailto:luxzi@pm.me">luxzi@pm.me</a></div>
+      <br/><br/>
+      <Header size={4}>Contact</Header>
+      You can contact me in the following ways:
+      <br/><br/>
+      <fieldset>
+        <div class="inline">⤷ <a href="mailto:luxzi@pm.me">E-mail</a></div>
+        <div class="inline">⤷ <a href="https://bsky.app/profile/leftist.cafe">Bluesky</a></div>
+        <div class="inline">⤷ <a href="https://transfem.social/@lilyv">Mastodon</a></div>
+      </fieldset>
     </div>
   </PrimaryWindow>
 </div>
