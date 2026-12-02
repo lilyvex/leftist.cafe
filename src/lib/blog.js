@@ -4,6 +4,8 @@
  *   date: string;
  *   description: string;
  *   author: string;
+ *   draft?: boolean;
+ *   draftVisible?: boolean;
  *   image?: string;
  *   imageAlt?: string;
  *   imageCredit?: string;
@@ -29,10 +31,12 @@ const posts = Object.entries(allPosts).map(([path, module]) => {
 posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
 export function listPosts() {
-    return posts.map(({ component, ...metadata }) => metadata);
+    return posts
+        .filter((post) => !post.draft || post.draftVisible)
+        .map(({ component, draftVisible, ...metadata }) => metadata);
 }
 
 /** @param {string} slug */
 export function getPost(slug) {
-    return posts.find((post) => post.slug === slug);
+    return posts.find((post) => post.slug === slug && (!post.draft || post.draftVisible));
 }

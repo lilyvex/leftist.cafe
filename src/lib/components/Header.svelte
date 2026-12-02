@@ -2,13 +2,15 @@
   import type { Snippet } from 'svelte';
 
   type HeaderSize = 1 | 2 | 3 | 4 | 5 | 6;
+  type HeaderSizeAttribute = HeaderSize | `${HeaderSize}`;
 
   interface Props {
-    size?: HeaderSize;
+    size?: HeaderSizeAttribute;
     children?: Snippet;
   }
 
   let { size = 1, children }: Props = $props();
+  const headingSize = $derived(Number(size) as HeaderSize);
 
   const headingClasses: Record<HeaderSize, string> = {
     1: 'text-3xl font-bold md:text-4xl',
@@ -20,6 +22,6 @@
   };
 </script>
 
-<svelte:element this={`h${size}`} class={headingClasses[size]}>
+<svelte:element this={`h${headingSize}`} class={headingClasses[headingSize]}>
   {@render children?.()}
 </svelte:element>

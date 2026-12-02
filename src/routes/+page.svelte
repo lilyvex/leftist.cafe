@@ -59,7 +59,6 @@
       <br/><br/>
       <fieldset>
         <div class="inline">⤷ <a href="mailto:luxzi@pm.me">E-mail</a></div>
-        <div class="inline">⤷ <a href="https://bsky.app/profile/leftist.cafe">Bluesky</a></div>
         <div class="inline">⤷ <a href="https://transfem.social/@lilyv">Mastodon</a></div>
       </fieldset>
     </div>

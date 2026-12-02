@@ -66,6 +66,9 @@
 									<div>
 										<Header size={4}>
 											<a href={resolve('/blog/[slug]', { slug: post.slug })}>{post.title}</a>
+											{#if post.draft}
+												<span class="draft-label">Draft</span>
+											{/if}
 										</Header>
 										<p class="mt-1">
 											<time datetime={post.date}>{post.date}</time> · {post.author}
@@ -112,6 +115,18 @@
 		height: 100%;
 		object-fit: cover;
 		object-position: center;
+	}
+
+	.draft-label {
+		display: inline-block;
+		margin-inline-start: 0.5rem;
+		padding: 0.1rem 0.35rem;
+		border: 1px solid #7c2d12;
+		border-radius: 0.25rem;
+		background: #ffedd5;
+		color: #7c2d12;
+		font-size: 0.75rem;
+		vertical-align: middle;
 	}
 
 	@media (max-width: 480px) {

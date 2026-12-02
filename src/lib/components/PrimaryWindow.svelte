@@ -15,7 +15,7 @@
     <div class="title-bar-controls">
       <button aria-label="Minimize"></button>
       <button aria-label="Maximize"></button>
-      <button aria-label="Close"></button>
+      <button aria-label="Close" onclick={() => window.location.assign('https://www.youtube.com/watch?v=dQw4w9WgXcQ')}></button>
     </div>
   </div>
 

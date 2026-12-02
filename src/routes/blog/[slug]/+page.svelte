@@ -74,7 +74,12 @@
 	<PrimaryWindow title={data.post.title}>
 		<Navbar />
 		<div class="post-content mx-auto max-w-[90%] text-justify">
-			<Header size={3}>{data.post.title}</Header>
+			<Header size={3}>
+				{data.post.title}
+				{#if data.post.draft}
+					<span class="draft-label">Draft</span>
+				{/if}
+			</Header>
 			<p class="post-byline">{data.post.date} · {data.post.author}</p>
 			{#if data.post.image}
 				<figure class="article-figure">
@@ -125,12 +130,26 @@
 		margin-block-end: 4pt;
 	}
 
+	.draft-label {
+		display: inline-block;
+		margin-inline-start: 0.5rem;
+		padding: 0.1rem 0.35rem;
+		border: 1px solid #7c2d12;
+		border-radius: 0.25rem;
+		background: #ffedd5;
+		color: #7c2d12;
+		font-size: 0.75rem;
+		vertical-align: middle;
+	}
+
 	.article-figure {
 		margin: 0 0 1em;
 	}
 
 	.article-figure :global(img) {
 		margin: 0 auto;
+		margin-top: 8pt;
+		border-radius: 0.25rem;
 	}
 
 </style>

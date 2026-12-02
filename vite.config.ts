@@ -5,6 +5,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import { fileURLToPath, URL } from 'node:url';
 import footnotes from './src/lib/footnotes.js';
+import postMarkdown from './src/lib/post-markdown.js';
 
 export default defineConfig({
 	build: {
@@ -24,7 +25,7 @@ export default defineConfig({
 			preprocess: [
 				mdsvex({
 					extensions: ['.svx', '.md'],
-					remarkPlugins: [footnotes]
+					remarkPlugins: [footnotes, postMarkdown]
 				})
 			],
 			extensions: ['.svelte', '.svx', '.md'],
