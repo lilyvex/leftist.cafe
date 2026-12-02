@@ -59,7 +59,7 @@
       <br/><br/>
       <fieldset>
         <div class="inline">⤷ <a href="mailto:luxzi@pm.me">E-mail</a></div>
-        <div class="inline">⤷ <a href="https://transfem.social/@lilyv">Mastodon</a></div>
+        <div class="inline">⤷ <a rel="me" href="https://transfem.social/@lilyv">Mastodon / Fediverse</a></div>
       </fieldset>
     </div>
   </PrimaryWindow>
