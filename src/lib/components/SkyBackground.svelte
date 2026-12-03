@@ -1,18 +1,17 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import * as THREE from 'three';
+	import { onMount } from 'svelte';
+	import * as THREE from 'three';
 
-  let canvas: HTMLCanvasElement;
+	let canvas: HTMLCanvasElement;
+	let hasRendered = $state(false);
 
-  onMount(() => {
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+	onMount(() => {
+		const scene = new THREE.Scene();
+		const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+		const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
 
-    const vertexShader = `
+		const vertexShader = `
       varying vec2 vUv;
       void main() {
         vUv = uv;
@@ -20,7 +19,7 @@
       }
     `;
 
-    const fragmentShader = `
+		const fragmentShader = `
       precision highp float;
       varying vec2 vUv;
       uniform float uTime;
@@ -95,116 +94,114 @@
       }
     `;
 
-    const geometry = new THREE.PlaneGeometry(2, 2);
-    const material = new THREE.ShaderMaterial({
-      vertexShader,
-      fragmentShader,
-      uniforms: {
-        uTime: { value: 0 },
-        uResolution: {
-          value: new THREE.Vector2(canvas.clientWidth, canvas.clientHeight)
-        }
-      }
-    });
+		const geometry = new THREE.PlaneGeometry(2, 2);
+		const material = new THREE.ShaderMaterial({
+			vertexShader,
+			fragmentShader,
+			uniforms: {
+				uTime: { value: 0 },
+				uResolution: {
+					value: new THREE.Vector2(canvas.clientWidth, canvas.clientHeight)
+				}
+			}
+		});
 
-    const quad = new THREE.Mesh(geometry, material);
-    scene.add(quad);
+		const quad = new THREE.Mesh(geometry, material);
+		scene.add(quad);
 
-    const timer = new THREE.Timer();
-    let animationId = 0;
-    let lastTime = 0;
+		const timer = new THREE.Timer();
+		let animationId = 0;
+		let lastTime = 0;
 
-    const renderFrame = (elapsed: number) => {
-      material.uniforms.uTime.value = elapsed;
-      renderer.render(scene, camera);
-    };
+		const renderFrame = (elapsed: number) => {
+			material.uniforms.uTime.value = elapsed;
+			renderer.render(scene, camera);
+			if (!hasRendered) {
+				hasRendered = true;
+			}
+		};
 
-    const animate = () => {
-      animationId = requestAnimationFrame(animate);
-      timer.update();
-      lastTime = timer.getElapsed();
-      renderFrame(lastTime);
-    };
+		const animate = () => {
+			animationId = requestAnimationFrame(animate);
+			timer.update();
+			lastTime = timer.getElapsed();
+			renderFrame(lastTime);
+		};
 
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const startAnimation = () => {
-      if (animationId) return;
-      animate();
-    };
+		const startAnimation = () => {
+			if (animationId) return;
+			animate();
+		};
 
-    const stopAnimation = () => {
-      cancelAnimationFrame(animationId);
-      animationId = 0;
-    };
+		const stopAnimation = () => {
+			cancelAnimationFrame(animationId);
+			animationId = 0;
+		};
 
-    const applyMotionPreference = () => {
-      if (motionQuery.matches) {
-        stopAnimation();
-        renderFrame(lastTime);
-      } else {
-        startAnimation();
-      }
-    };
+		const applyMotionPreference = () => {
+			if (motionQuery.matches) {
+				stopAnimation();
+				renderFrame(lastTime);
+			} else {
+				startAnimation();
+			}
+		};
 
-    applyMotionPreference();
-    motionQuery.addEventListener('change', applyMotionPreference);
+		applyMotionPreference();
+		motionQuery.addEventListener('change', applyMotionPreference);
 
-    const onResize = () => {
-      if (!canvas) return;
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      if (width === 0 || height === 0) return;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(width, height, false);
-      material.uniforms.uResolution.value.set(width, height);
-      renderFrame(lastTime);
-    };
-    window.addEventListener('resize', onResize);
-    const resizeObserver = new ResizeObserver(onResize);
-    resizeObserver.observe(canvas);
-    onResize();
+		const onResize = () => {
+			if (!canvas) return;
+			const width = canvas.clientWidth;
+			const height = canvas.clientHeight;
+			if (width === 0 || height === 0) return;
+			renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+			renderer.setSize(width, height, false);
+			material.uniforms.uResolution.value.set(width, height);
+			renderFrame(lastTime);
+		};
+		window.addEventListener('resize', onResize);
+		const resizeObserver = new ResizeObserver(onResize);
+		resizeObserver.observe(canvas);
+		onResize();
 
-    return () => {
-      stopAnimation();
-      window.removeEventListener('resize', onResize);
-      resizeObserver.disconnect();
-      motionQuery.removeEventListener('change', applyMotionPreference);
-      renderer.dispose();
-      geometry.dispose();
-      material.dispose();
-    };
-  });
+		return () => {
+			stopAnimation();
+			window.removeEventListener('resize', onResize);
+			resizeObserver.disconnect();
+			motionQuery.removeEventListener('change', applyMotionPreference);
+			renderer.dispose();
+			geometry.dispose();
+			material.dispose();
+		};
+	});
 </script>
 
-<canvas bind:this={canvas} class="quake-sky-canvas"></canvas>
+<canvas bind:this={canvas} class="quake-sky-canvas" class:ready={hasRendered}></canvas>
 
 <style>
-  .quake-sky-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    height: 100dvh;
-    z-index: -1;
-    pointer-events: none;
-    display: block;
-    animation: sky-fade-in 2s ease-out both;
-  }
+	.quake-sky-canvas {
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		height: 100dvh;
+		z-index: -1;
+		pointer-events: none;
+		display: block;
+		opacity: 0;
+		transition: opacity 3s ease-in-out;
+	}
 
-  @keyframes sky-fade-in {
-    from {
-      opacity: 0;
-    }
+	.quake-sky-canvas.ready {
+		opacity: 1;
+	}
 
-    to {
-      opacity: 1;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .quake-sky-canvas {
-      animation: none;
-    }
-  }
+	@media (prefers-reduced-motion: reduce) {
+		.quake-sky-canvas {
+			transition: none;
+		}
+	}
 </style>

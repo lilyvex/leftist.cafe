@@ -1,12 +1,170 @@
 @import 'tailwindcss';
-@plugin '@tailwindcss/typography';
 
 html {
-  min-height: 100%;
-  background: linear-gradient(to top, #c7e0f5 0%, #3d8cd1 100%) fixed;
+	min-height: 100%;
+	background: linear-gradient(to top, #c7e0f5 0%, #3d8cd1 100%) fixed;
 }
 
 body {
-  min-height: 100vh;
-  background: transparent;
+	min-height: 100vh;
+	background: transparent;
+	font-family: 'Huninn', sans-serif;
+}
+
+main {
+	background-color: rgb(0 0 0 / 0.55);
+	backdrop-filter: blur(2rem);
+	color: white;
+}
+
+main > * {
+	animation: page-content-enter 420ms ease-out backwards;
+}
+
+main > .blog-page-content {
+	animation: none;
+}
+
+main
+	> *
+	:where(*):not(.article-results *):not(button):not(.heading-anchor):not(.skeleton-results):not(
+		.more-coming
+	) {
+	animation: page-element-fade 420ms ease-out backwards;
+}
+
+main
+	> *
+	:where(*):not(.article-results *):not(button):not(.heading-anchor):not(.skeleton-results):not(
+		.more-coming
+	):nth-child(2) {
+	animation-delay: 45ms;
+}
+
+main
+	> *
+	:where(*):not(.article-results *):not(button):not(.heading-anchor):not(.skeleton-results):not(
+		.more-coming
+	):nth-child(3) {
+	animation-delay: 90ms;
+}
+
+main
+	> *
+	:where(*):not(.article-results *):not(button):not(.heading-anchor):not(.skeleton-results):not(
+		.more-coming
+	):nth-child(4) {
+	animation-delay: 135ms;
+}
+
+main
+	> *
+	:where(*):not(.article-results *):not(button):not(.heading-anchor):not(.skeleton-results):not(
+		.more-coming
+	):nth-child(5) {
+	animation-delay: 180ms;
+}
+
+main
+	> *
+	:where(*):not(.article-results *):not(button):not(.heading-anchor):not(.skeleton-results):not(
+		.more-coming
+	):nth-child(6) {
+	animation-delay: 225ms;
+}
+
+main
+	> *
+	:where(*):not(.article-results *):not(button):not(.heading-anchor):not(.skeleton-results):not(
+		.more-coming
+	):nth-child(n + 7) {
+	animation-delay: 270ms;
+}
+
+@keyframes page-content-enter {
+	from {
+		opacity: 0;
+		transform: translateY(0.5rem);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes page-element-fade {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+a {
+	color: #93c5fd;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+a:hover {
+	color: #dbeafe;
+}
+
+a:focus-visible {
+	outline: 2px solid #dbeafe;
+	outline-offset: 2px;
+}
+
+button {
+	border: 1px solid rgb(255 255 255 / 0.65);
+	border-radius: 0.5rem;
+	background-color: rgb(255 255 255 / 0.08);
+	color: inherit;
+	padding: 0.375rem 0.75rem;
+	cursor: pointer;
+	transition:
+		background-color 150ms ease,
+		border-color 150ms ease;
+}
+
+button:hover:not(:disabled) {
+	border-color: white;
+	background-color: rgb(255 255 255 / 0.2);
+}
+
+button:focus-visible {
+	outline: 2px solid white;
+	outline-offset: 2px;
+}
+
+button:disabled {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+input[type='checkbox'] {
+	inline-size: 1rem;
+	block-size: 1rem;
+	accent-color: #93c5fd;
+	color-scheme: dark;
+	cursor: pointer;
+}
+
+input[type='checkbox']:focus-visible {
+	outline: 2px solid #dbeafe;
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	main > *,
+	main
+		> *
+		:where(*):not(.article-results *):not(button):not(.heading-anchor):not(.skeleton-results):not(
+			.more-coming
+		) {
+		animation: none;
+	}
 }

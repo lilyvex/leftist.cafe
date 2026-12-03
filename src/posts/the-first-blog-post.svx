@@ -1,0 +1,30 @@
+---
+image: "/img/the-first-blog-post.jpg"
+imageAlt: "Menhera-chan waving at the viewer"
+imageCredit: "I don't know who made this image, even reverse image search doesn't know."
+title: "The First Blog Post"
+date: "2 December, 2026"
+tags:
+  - Introduction
+  - Personal
+description: "What is this blog? Who am I?"
+author: "Lily V."
+---
+
+I thought it was fitting to introduce what this blog is for, 
+and who I am, before I started posting articles on it.
+My name is Lily and I'm a queer girl, who happens to also be trans.
+I enjoy writing, reading books, writing software[^1], playing games, and occasionally producing music[^2].
+I'm also a big proponent of open-source software.
+You can find the source code for this site [here](https://github.com/lilyvex/leftist.cafe).
+
+I created this blog to publish my written works online,
+but also just as a way of posting more in-depth technical and Marxist analyses
+as well as general commentary on random topics.
+I hope you'll stick around to see what I post!
+
+*With \<3, Lily*
+
+[^1]: See [**Software**](/#software).
+
+[^2]: See [**Music**](/#music).

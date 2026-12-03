@@ -20,6 +20,11 @@ export default function footnotes() {
 		const definitions = new Map();
 
 		tree.children = tree.children.filter((node) => {
+			if (node.type === 'definition' && node.identifier?.startsWith('^')) {
+				definitions.set(node.identifier.slice(1), [{ type: 'text', value: node.url ?? '' }]);
+				return false;
+			}
+
 			const children = node.children;
 			const first = children?.[0];
 			const rest = children?.[1];
@@ -106,24 +111,19 @@ export default function footnotes() {
 
 		tree.children.push({
 			type: 'thematicBreak',
-			data: { hProperties: { className: ['mt-3', 'mb-3'] } }
+			data: { hProperties: { className: ['mt-6', 'mb-4'] } }
 		});
 		tree.children.push({
 			type: 'heading',
-			depth: 2,
-			children: [
-				{
-					type: 'strong',
-					children: [{ type: 'text', value: 'Footnotes' }]
-				}
-			]
+			depth: 5,
+			children: [{ type: 'text', value: 'Footnotes' }]
 		});
 		tree.children.push({
 			type: 'list',
 			ordered: true,
 			start: 1,
 			spread: false,
-			data: { hProperties: { className: ['mb-2'] } },
+			data: { hProperties: { className: ['mb-3'] } },
 			children: [...references.entries()].map(([identifier, reference]) => ({
 				type: 'listItem',
 				spread: false,
@@ -138,7 +138,7 @@ export default function footnotes() {
 								type: 'link',
 								url: `#${referenceId}`,
 								data: { hProperties: { 'aria-label': 'Back to footnote reference' } },
-								children: [{ type: 'text', value: '↩' }]
+								children: [{ type: 'text', value: '\u21a9\uFE0e' }]
 							}))
 						]
 					}

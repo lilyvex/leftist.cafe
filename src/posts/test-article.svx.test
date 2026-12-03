@@ -1,0 +1,58 @@
+---
+title: "An Example Article"
+date: "30 November, 2026"
+tags:
+  - Example
+  - Markdown
+draft: true
+draftVisible: true
+description: "Example Article"
+author: "Lily V."
+---
+
+
+Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
+
+Lorem ipsum dolor[^1] sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
+
+<Blockquote>Interesting</Blockquote>
+
+## Some heading
+
+```rs
+fn main() {
+    println!("Hello world!");
+}
+```
+
+> [!NOTE]
+> This is a note
+
+> [!TIP]
+> This is a tip
+
+> [!WARNING]
+> This is a warning
+
+> [!IMPORTANT]
+> This is important
+
+> [!CAUTION]
+> Be cautious
+
+- list
+- again
+
+1. list
+2. again
+
+`inline` code
+
+<figure>
+My figure
+<figcaption>
+My figure's caption
+</figcaption>
+</figure>
+
+[^1]: Here's a footnote!
